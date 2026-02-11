@@ -1,0 +1,21 @@
+---
+- name: Copy site tarball
+  copy:
+    src: site.tar.gz
+    dest: /tmp/site.tar.gz
+
+- name: Create web root
+  file:
+    path: /var/www/html
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+
+- name: Extract website
+  unarchive:
+    src: /tmp/site.tar.gz
+    dest: /var/www/html
+    remote_src: yes
+    owner: www-data
+    group: www-data
